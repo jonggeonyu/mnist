@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 신경망 layer 모음.
 
@@ -50,28 +49,43 @@ class Affine:
         """
         # TODO 1: backward에서 다시 써야 하므로 입력 x를 self.x에 저장하세요.
         # TODO 2: x @ W + b 를 계산해 반환하세요. b는 broadcasting으로 모든 행에 더해집니다.
-        raise NotImplementedError("Affine.forward를 구현하세요.")
+        # `[2, 3]`이고 가중치가 `[4, 1]`, 편향이 `1`이면 출력 하나는 `2×4 + 3×1 + 1 = 12`
+        # backward에서 가중치의 기울기를 계산하려면 이때의 입력 x가 필요.
+        self.x = x
+        return x @ self.W + self.b
 
     def backward(self, dout):
         """
         Args:
-            dout: (batch_size, output_dim) 다음 층에서 넘어온 gradient
+            dout: 이 층의 출력에 대한 기울기. 행은 샘플, 열은 출력이다.
 
         Returns:
-            dx: (batch_size, input_dim) 이 층의 입력에 대한 gradient
+            input_grads: 이 층의 입력에 대한 기울기. shape는 self.x와 같다.
 
         Side effects:
-            self.dW: W와 같은 shape
-            self.db: b와 같은 shape
-
-        확인용 규칙:
-            dW.shape == W.shape, db.shape == b.shape, dx.shape == x.shape
+            self.dW: 가중치별 기울기(weight_grads). shape는 W와 같다.
+            self.db: 편향별 기울기(bias_grads). shape는 b와 같다.
         """
-        # TODO 1: self.dW를 계산하세요. forward에서 저장한 x와 dout을 사용합니다.
-        # TODO 2: self.db를 계산하세요. bias는 batch의 모든 샘플에 더해졌으므로
-        #         gradient는 batch 방향으로 합쳐야 합니다.
-        # TODO 3: dx를 계산해 반환하세요.
-        raise NotImplementedError("Affine.backward를 구현하세요.")
+        forward_inputs = self.x
+        if forward_inputs is None:
+            raise RuntimeError("forward()를 먼저 호출하세요.")
+
+        output_grads = dout
+
+        # 입력 축을 앞으로 옮겨 같은 샘플의 입력값과 출력 기울기를 곱해 더한다.
+        # forward_inputs = [[2], [3]], output_grads = [[4], [5]]
+        # forward_inputs.transpose() @ output_grads -> [[2 * 4 + 3 * 5]] -> [[23]]
+        self.dW = forward_inputs.transpose() @ output_grads
+
+        # 같은 편향을 모든 샘플에 더했으므로 샘플 축(axis=0)으로 합산한다.
+        # output_grads = [[4, 7], [5, 8]] -> bias_grads = [9, 15]
+        self.db = output_grads.sum(axis=0)
+
+        # TODO 1, 2: weight_grads와 bias_grads를 각각 self.dW와 self.db에 저장한다.
+
+        # W를 전치해 출력별 기울기를 모아 입력별 기울기를 구한다.
+        input_grads = dout @ self.W.transpose()
+        return input_grads
 
 
 class BatchNorm:
