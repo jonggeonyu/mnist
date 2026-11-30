@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 활성화 함수 모음.
 
@@ -6,8 +5,6 @@
 - ReLU.forward
 - ReLU.backward
 """
-
-import numpy as np
 
 
 class ReLU:
@@ -35,7 +32,13 @@ class ReLU:
         """
         # TODO 1: x <= 0 인 위치를 self.mask에 저장하세요. (backward에서 사용합니다)
         # TODO 2: x를 복사한 뒤 mask 위치를 0으로 만들어 반환하세요.
-        raise NotImplementedError("ReLU.forward를 구현하세요.")
+
+        # `x`가 `[-3, 0, 5]`라면 `self.mask`에 저장되는 건 `[True, True, False]` | True가 뜻하는 바는, 0으로 바꿀 자리라는 표시. ... x는 여기서 배열임.
+
+        self.mask = x <= 0
+        activated_value = x.copy()
+        activated_value[self.mask] = 0
+        return activated_value
 
     def backward(self, dout):
         """
@@ -48,4 +51,6 @@ class ReLU:
         생각해 볼 점: 왜 forward의 mask를 그대로 재사용할 수 있을까요?
         """
         # TODO: forward에서 저장한 self.mask를 이용해 gradient가 흐를 위치만 남기세요.
-        raise NotImplementedError("ReLU.backward를 구현하세요.")
+        input_grad = dout.copy()
+        input_grad[self.mask] = 0
+        return input_grad
