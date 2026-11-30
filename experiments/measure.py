@@ -32,8 +32,11 @@ FIGURE_KINDS = ["doraemon", "blank-crumpled", "white-synthetic"]
 
 
 def load_sets():
+    """Team digits, and the non-digit test inputs: our photos first, then external drawings."""
     team = dict(np.load(common.DATA / "team_digits.npz"))
-    nondigits = dict(np.load(common.DATA / "nondigits.npz"))
+    ours = np.load(common.DATA / "nondigits.npz")
+    external = np.load(common.DATA / "external_nondigits.npz")
+    nondigits = {k: np.concatenate([ours[k], external[k]]) for k in ours.files}
     return team, nondigits
 
 

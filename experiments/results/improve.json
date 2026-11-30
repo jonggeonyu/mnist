@@ -210,6 +210,38 @@
         "paper-patch": [
           54,
           200
+        ],
+        "qd-circle": [
+          1,
+          30
+        ],
+        "qd-line": [
+          1,
+          30
+        ],
+        "qd-zigzag": [
+          0,
+          30
+        ],
+        "qd-star": [
+          0,
+          30
+        ],
+        "qd-smiley face": [
+          1,
+          30
+        ],
+        "qd-house": [
+          0,
+          30
+        ],
+        "qd-cat": [
+          1,
+          30
+        ],
+        "omniglot-korean": [
+          0,
+          30
         ]
       }
     },
@@ -251,6 +283,38 @@
         "paper-patch": [
           72,
           200
+        ],
+        "qd-circle": [
+          0,
+          30
+        ],
+        "qd-line": [
+          0,
+          30
+        ],
+        "qd-zigzag": [
+          0,
+          30
+        ],
+        "qd-star": [
+          0,
+          30
+        ],
+        "qd-smiley face": [
+          1,
+          30
+        ],
+        "qd-house": [
+          1,
+          30
+        ],
+        "qd-cat": [
+          0,
+          30
+        ],
+        "omniglot-korean": [
+          1,
+          30
         ]
       }
     }

@@ -186,6 +186,303 @@
         "mean_max_prob": 0.4557,
         "share_sure": 0.02
       }
+    },
+    "qd-circle": {
+      "n": 30,
+      "raw": {
+        "pred_counts": {
+          "5": 1,
+          "8": 29
+        },
+        "mean_max_prob": 0.988,
+        "share_sure": 0.9667
+      },
+      "invert": {
+        "pred_counts": {
+          "2": 7,
+          "3": 5,
+          "5": 17,
+          "8": 1
+        },
+        "mean_max_prob": 0.7956,
+        "share_sure": 0.3667
+      },
+      "mnist": {
+        "pred_counts": {
+          "0": 29,
+          "9": 1
+        },
+        "mean_max_prob": 0.8313,
+        "share_sure": 0.4
+      }
+    },
+    "qd-line": {
+      "n": 30,
+      "raw": {
+        "pred_counts": {
+          "5": 5,
+          "8": 25
+        },
+        "mean_max_prob": 0.7397,
+        "share_sure": 0.1333
+      },
+      "invert": {
+        "pred_counts": {
+          "1": 6,
+          "2": 4,
+          "3": 2,
+          "4": 13,
+          "5": 5
+        },
+        "mean_max_prob": 0.7562,
+        "share_sure": 0.3333
+      },
+      "mnist": {
+        "pred_counts": {
+          "1": 9,
+          "2": 2,
+          "3": 1,
+          "4": 17,
+          "8": 1
+        },
+        "mean_max_prob": 0.7673,
+        "share_sure": 0.3333
+      }
+    },
+    "qd-zigzag": {
+      "n": 30,
+      "raw": {
+        "pred_counts": {
+          "2": 13,
+          "5": 6,
+          "8": 11
+        },
+        "mean_max_prob": 0.7301,
+        "share_sure": 0.3333
+      },
+      "invert": {
+        "pred_counts": {
+          "0": 1,
+          "1": 1,
+          "2": 3,
+          "3": 2,
+          "4": 3,
+          "5": 5,
+          "6": 1,
+          "7": 8,
+          "8": 5,
+          "9": 1
+        },
+        "mean_max_prob": 0.7311,
+        "share_sure": 0.3333
+      },
+      "mnist": {
+        "pred_counts": {
+          "0": 1,
+          "1": 2,
+          "2": 4,
+          "3": 3,
+          "4": 13,
+          "5": 2,
+          "6": 1,
+          "7": 3,
+          "8": 1
+        },
+        "mean_max_prob": 0.6691,
+        "share_sure": 0.2333
+      }
+    },
+    "qd-star": {
+      "n": 30,
+      "raw": {
+        "pred_counts": {
+          "2": 7,
+          "5": 18,
+          "8": 5
+        },
+        "mean_max_prob": 0.7784,
+        "share_sure": 0.4333
+      },
+      "invert": {
+        "pred_counts": {
+          "0": 8,
+          "4": 1,
+          "6": 3,
+          "7": 2,
+          "8": 14,
+          "9": 2
+        },
+        "mean_max_prob": 0.68,
+        "share_sure": 0.2333
+      },
+      "mnist": {
+        "pred_counts": {
+          "0": 2,
+          "1": 1,
+          "2": 2,
+          "4": 10,
+          "5": 1,
+          "6": 6,
+          "8": 4,
+          "9": 4
+        },
+        "mean_max_prob": 0.5933,
+        "share_sure": 0.1667
+      }
+    },
+    "qd-smiley face": {
+      "n": 30,
+      "raw": {
+        "pred_counts": {
+          "5": 2,
+          "8": 28
+        },
+        "mean_max_prob": 0.9424,
+        "share_sure": 0.8
+      },
+      "invert": {
+        "pred_counts": {
+          "0": 3,
+          "2": 13,
+          "3": 6,
+          "5": 8
+        },
+        "mean_max_prob": 0.7372,
+        "share_sure": 0.3
+      },
+      "mnist": {
+        "pred_counts": {
+          "0": 18,
+          "2": 3,
+          "3": 1,
+          "6": 5,
+          "7": 1,
+          "8": 2
+        },
+        "mean_max_prob": 0.6504,
+        "share_sure": 0.1667
+      }
+    },
+    "qd-house": {
+      "n": 30,
+      "raw": {
+        "pred_counts": {
+          "2": 8,
+          "3": 2,
+          "5": 4,
+          "8": 16
+        },
+        "mean_max_prob": 0.7364,
+        "share_sure": 0.3333
+      },
+      "invert": {
+        "pred_counts": {
+          "0": 2,
+          "2": 6,
+          "3": 3,
+          "4": 1,
+          "5": 8,
+          "8": 7,
+          "9": 3
+        },
+        "mean_max_prob": 0.6458,
+        "share_sure": 0.1333
+      },
+      "mnist": {
+        "pred_counts": {
+          "0": 11,
+          "2": 5,
+          "4": 3,
+          "5": 3,
+          "6": 3,
+          "8": 3,
+          "9": 2
+        },
+        "mean_max_prob": 0.6347,
+        "share_sure": 0.1333
+      }
+    },
+    "qd-cat": {
+      "n": 30,
+      "raw": {
+        "pred_counts": {
+          "2": 7,
+          "3": 2,
+          "5": 7,
+          "8": 14
+        },
+        "mean_max_prob": 0.745,
+        "share_sure": 0.2667
+      },
+      "invert": {
+        "pred_counts": {
+          "0": 4,
+          "2": 8,
+          "3": 2,
+          "4": 3,
+          "5": 6,
+          "6": 1,
+          "7": 3,
+          "8": 3
+        },
+        "mean_max_prob": 0.6973,
+        "share_sure": 0.2
+      },
+      "mnist": {
+        "pred_counts": {
+          "0": 3,
+          "2": 4,
+          "3": 1,
+          "4": 12,
+          "5": 1,
+          "6": 6,
+          "7": 1,
+          "8": 2
+        },
+        "mean_max_prob": 0.603,
+        "share_sure": 0.1333
+      }
+    },
+    "omniglot-korean": {
+      "n": 30,
+      "raw": {
+        "pred_counts": {
+          "2": 5,
+          "5": 6,
+          "8": 19
+        },
+        "mean_max_prob": 0.7788,
+        "share_sure": 0.2667
+      },
+      "invert": {
+        "pred_counts": {
+          "0": 2,
+          "2": 6,
+          "3": 3,
+          "4": 3,
+          "5": 5,
+          "6": 2,
+          "7": 7,
+          "8": 2
+        },
+        "mean_max_prob": 0.5606,
+        "share_sure": 0.1333
+      },
+      "mnist": {
+        "pred_counts": {
+          "0": 2,
+          "2": 6,
+          "3": 1,
+          "4": 9,
+          "5": 1,
+          "6": 1,
+          "7": 5,
+          "8": 3,
+          "9": 2
+        },
+        "mean_max_prob": 0.59,
+        "share_sure": 0.1667
+      }
     }
   },
   "exp2_shift_acc": {
