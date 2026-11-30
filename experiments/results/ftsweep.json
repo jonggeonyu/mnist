@@ -1,0 +1,1766 @@
+[
+ {
+  "lr": 0.003,
+  "seed": 0,
+  "fold": "test150",
+  "epochs": 3,
+  "loss": 0.3704,
+  "train300": [
+   254,
+   300
+  ],
+  "test150": [
+   124,
+   150
+  ],
+  "mnist_test": 96.73
+ },
+ {
+  "lr": 0.003,
+  "seed": 0,
+  "fold": "test150",
+  "epochs": 10,
+  "loss": 0.3029,
+  "train300": [
+   264,
+   300
+  ],
+  "test150": [
+   126,
+   150
+  ],
+  "mnist_test": 96.41
+ },
+ {
+  "lr": 0.003,
+  "seed": 0,
+  "fold": "test150",
+  "epochs": 30,
+  "loss": 0.2164,
+  "train300": [
+   284,
+   300
+  ],
+  "test150": [
+   127,
+   150
+  ],
+  "mnist_test": 96.33
+ },
+ {
+  "lr": 0.003,
+  "seed": 0,
+  "fold": "lowo_hyeonuk",
+  "epochs": 3,
+  "loss": 0.3985,
+  "lowo": [
+   88,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 0,
+  "fold": "lowo_hyeonuk",
+  "epochs": 10,
+  "loss": 0.312,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 0,
+  "fold": "lowo_hyeonuk",
+  "epochs": 30,
+  "loss": 0.2082,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 0,
+  "fold": "lowo_jonggeon",
+  "epochs": 3,
+  "loss": 0.3616,
+  "lowo": [
+   81,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 0,
+  "fold": "lowo_jonggeon",
+  "epochs": 10,
+  "loss": 0.2733,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 0,
+  "fold": "lowo_jonggeon",
+  "epochs": 30,
+  "loss": 0.1751,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 0,
+  "fold": "lowo_jingeun",
+  "epochs": 3,
+  "loss": 0.3201,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 0,
+  "fold": "lowo_jingeun",
+  "epochs": 10,
+  "loss": 0.2542,
+  "lowo": [
+   78,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 0,
+  "fold": "lowo_jingeun",
+  "epochs": 30,
+  "loss": 0.1763,
+  "lowo": [
+   78,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 1,
+  "fold": "test150",
+  "epochs": 3,
+  "loss": 0.3705,
+  "train300": [
+   254,
+   300
+  ],
+  "test150": [
+   124,
+   150
+  ],
+  "mnist_test": 96.74
+ },
+ {
+  "lr": 0.003,
+  "seed": 1,
+  "fold": "test150",
+  "epochs": 10,
+  "loss": 0.3029,
+  "train300": [
+   263,
+   300
+  ],
+  "test150": [
+   125,
+   150
+  ],
+  "mnist_test": 96.42
+ },
+ {
+  "lr": 0.003,
+  "seed": 1,
+  "fold": "test150",
+  "epochs": 30,
+  "loss": 0.2166,
+  "train300": [
+   284,
+   300
+  ],
+  "test150": [
+   127,
+   150
+  ],
+  "mnist_test": 96.32
+ },
+ {
+  "lr": 0.003,
+  "seed": 1,
+  "fold": "lowo_hyeonuk",
+  "epochs": 3,
+  "loss": 0.3984,
+  "lowo": [
+   88,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 1,
+  "fold": "lowo_hyeonuk",
+  "epochs": 10,
+  "loss": 0.3121,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 1,
+  "fold": "lowo_hyeonuk",
+  "epochs": 30,
+  "loss": 0.2081,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 1,
+  "fold": "lowo_jonggeon",
+  "epochs": 3,
+  "loss": 0.3616,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 1,
+  "fold": "lowo_jonggeon",
+  "epochs": 10,
+  "loss": 0.2735,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 1,
+  "fold": "lowo_jonggeon",
+  "epochs": 30,
+  "loss": 0.1752,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 1,
+  "fold": "lowo_jingeun",
+  "epochs": 3,
+  "loss": 0.3202,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 1,
+  "fold": "lowo_jingeun",
+  "epochs": 10,
+  "loss": 0.2541,
+  "lowo": [
+   78,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 1,
+  "fold": "lowo_jingeun",
+  "epochs": 30,
+  "loss": 0.1763,
+  "lowo": [
+   78,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 2,
+  "fold": "test150",
+  "epochs": 3,
+  "loss": 0.3704,
+  "train300": [
+   254,
+   300
+  ],
+  "test150": [
+   124,
+   150
+  ],
+  "mnist_test": 96.69
+ },
+ {
+  "lr": 0.003,
+  "seed": 2,
+  "fold": "test150",
+  "epochs": 10,
+  "loss": 0.3029,
+  "train300": [
+   263,
+   300
+  ],
+  "test150": [
+   126,
+   150
+  ],
+  "mnist_test": 96.4
+ },
+ {
+  "lr": 0.003,
+  "seed": 2,
+  "fold": "test150",
+  "epochs": 30,
+  "loss": 0.2165,
+  "train300": [
+   284,
+   300
+  ],
+  "test150": [
+   127,
+   150
+  ],
+  "mnist_test": 96.31
+ },
+ {
+  "lr": 0.003,
+  "seed": 2,
+  "fold": "lowo_hyeonuk",
+  "epochs": 3,
+  "loss": 0.3985,
+  "lowo": [
+   88,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 2,
+  "fold": "lowo_hyeonuk",
+  "epochs": 10,
+  "loss": 0.3124,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 2,
+  "fold": "lowo_hyeonuk",
+  "epochs": 30,
+  "loss": 0.2083,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 2,
+  "fold": "lowo_jonggeon",
+  "epochs": 3,
+  "loss": 0.3617,
+  "lowo": [
+   81,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 2,
+  "fold": "lowo_jonggeon",
+  "epochs": 10,
+  "loss": 0.2735,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 2,
+  "fold": "lowo_jonggeon",
+  "epochs": 30,
+  "loss": 0.1751,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 2,
+  "fold": "lowo_jingeun",
+  "epochs": 3,
+  "loss": 0.3204,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 2,
+  "fold": "lowo_jingeun",
+  "epochs": 10,
+  "loss": 0.2542,
+  "lowo": [
+   78,
+   100
+  ]
+ },
+ {
+  "lr": 0.003,
+  "seed": 2,
+  "fold": "lowo_jingeun",
+  "epochs": 30,
+  "loss": 0.1762,
+  "lowo": [
+   78,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 0,
+  "fold": "test150",
+  "epochs": 3,
+  "loss": 0.3126,
+  "train300": [
+   263,
+   300
+  ],
+  "test150": [
+   126,
+   150
+  ],
+  "mnist_test": 96.43
+ },
+ {
+  "lr": 0.01,
+  "seed": 0,
+  "fold": "test150",
+  "epochs": 10,
+  "loss": 0.2115,
+  "train300": [
+   285,
+   300
+  ],
+  "test150": [
+   127,
+   150
+  ],
+  "mnist_test": 96.32
+ },
+ {
+  "lr": 0.01,
+  "seed": 0,
+  "fold": "test150",
+  "epochs": 30,
+  "loss": 0.12,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   127,
+   150
+  ],
+  "mnist_test": 96.15
+ },
+ {
+  "lr": 0.01,
+  "seed": 0,
+  "fold": "lowo_hyeonuk",
+  "epochs": 3,
+  "loss": 0.3242,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 0,
+  "fold": "lowo_hyeonuk",
+  "epochs": 10,
+  "loss": 0.2023,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 0,
+  "fold": "lowo_hyeonuk",
+  "epochs": 30,
+  "loss": 0.109,
+  "lowo": [
+   89,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 0,
+  "fold": "lowo_jonggeon",
+  "epochs": 3,
+  "loss": 0.2854,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 0,
+  "fold": "lowo_jonggeon",
+  "epochs": 10,
+  "loss": 0.1699,
+  "lowo": [
+   83,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 0,
+  "fold": "lowo_jonggeon",
+  "epochs": 30,
+  "loss": 0.0919,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 0,
+  "fold": "lowo_jingeun",
+  "epochs": 3,
+  "loss": 0.2631,
+  "lowo": [
+   78,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 0,
+  "fold": "lowo_jingeun",
+  "epochs": 10,
+  "loss": 0.1718,
+  "lowo": [
+   78,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 0,
+  "fold": "lowo_jingeun",
+  "epochs": 30,
+  "loss": 0.0956,
+  "lowo": [
+   76,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 1,
+  "fold": "test150",
+  "epochs": 3,
+  "loss": 0.3127,
+  "train300": [
+   263,
+   300
+  ],
+  "test150": [
+   125,
+   150
+  ],
+  "mnist_test": 96.41
+ },
+ {
+  "lr": 0.01,
+  "seed": 1,
+  "fold": "test150",
+  "epochs": 10,
+  "loss": 0.2115,
+  "train300": [
+   285,
+   300
+  ],
+  "test150": [
+   127,
+   150
+  ],
+  "mnist_test": 96.28
+ },
+ {
+  "lr": 0.01,
+  "seed": 1,
+  "fold": "test150",
+  "epochs": 30,
+  "loss": 0.1201,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   127,
+   150
+  ],
+  "mnist_test": 96.17
+ },
+ {
+  "lr": 0.01,
+  "seed": 1,
+  "fold": "lowo_hyeonuk",
+  "epochs": 3,
+  "loss": 0.3241,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 1,
+  "fold": "lowo_hyeonuk",
+  "epochs": 10,
+  "loss": 0.2024,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 1,
+  "fold": "lowo_hyeonuk",
+  "epochs": 30,
+  "loss": 0.109,
+  "lowo": [
+   89,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 1,
+  "fold": "lowo_jonggeon",
+  "epochs": 3,
+  "loss": 0.2853,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 1,
+  "fold": "lowo_jonggeon",
+  "epochs": 10,
+  "loss": 0.1699,
+  "lowo": [
+   83,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 1,
+  "fold": "lowo_jonggeon",
+  "epochs": 30,
+  "loss": 0.0919,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 1,
+  "fold": "lowo_jingeun",
+  "epochs": 3,
+  "loss": 0.2633,
+  "lowo": [
+   78,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 1,
+  "fold": "lowo_jingeun",
+  "epochs": 10,
+  "loss": 0.1718,
+  "lowo": [
+   78,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 1,
+  "fold": "lowo_jingeun",
+  "epochs": 30,
+  "loss": 0.0959,
+  "lowo": [
+   77,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 2,
+  "fold": "test150",
+  "epochs": 3,
+  "loss": 0.3126,
+  "train300": [
+   264,
+   300
+  ],
+  "test150": [
+   126,
+   150
+  ],
+  "mnist_test": 96.43
+ },
+ {
+  "lr": 0.01,
+  "seed": 2,
+  "fold": "test150",
+  "epochs": 10,
+  "loss": 0.2115,
+  "train300": [
+   285,
+   300
+  ],
+  "test150": [
+   126,
+   150
+  ],
+  "mnist_test": 96.23
+ },
+ {
+  "lr": 0.01,
+  "seed": 2,
+  "fold": "test150",
+  "epochs": 30,
+  "loss": 0.1201,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   126,
+   150
+  ],
+  "mnist_test": 96.16
+ },
+ {
+  "lr": 0.01,
+  "seed": 2,
+  "fold": "lowo_hyeonuk",
+  "epochs": 3,
+  "loss": 0.324,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 2,
+  "fold": "lowo_hyeonuk",
+  "epochs": 10,
+  "loss": 0.2025,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 2,
+  "fold": "lowo_hyeonuk",
+  "epochs": 30,
+  "loss": 0.1092,
+  "lowo": [
+   89,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 2,
+  "fold": "lowo_jonggeon",
+  "epochs": 3,
+  "loss": 0.2853,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 2,
+  "fold": "lowo_jonggeon",
+  "epochs": 10,
+  "loss": 0.17,
+  "lowo": [
+   83,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 2,
+  "fold": "lowo_jonggeon",
+  "epochs": 30,
+  "loss": 0.092,
+  "lowo": [
+   83,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 2,
+  "fold": "lowo_jingeun",
+  "epochs": 3,
+  "loss": 0.2634,
+  "lowo": [
+   79,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 2,
+  "fold": "lowo_jingeun",
+  "epochs": 10,
+  "loss": 0.172,
+  "lowo": [
+   79,
+   100
+  ]
+ },
+ {
+  "lr": 0.01,
+  "seed": 2,
+  "fold": "lowo_jingeun",
+  "epochs": 30,
+  "loss": 0.096,
+  "lowo": [
+   77,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 0,
+  "fold": "test150",
+  "epochs": 3,
+  "loss": 0.2336,
+  "train300": [
+   284,
+   300
+  ],
+  "test150": [
+   127,
+   150
+  ],
+  "mnist_test": 96.31
+ },
+ {
+  "lr": 0.03,
+  "seed": 0,
+  "fold": "test150",
+  "epochs": 10,
+  "loss": 0.1238,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   124,
+   150
+  ],
+  "mnist_test": 96.17
+ },
+ {
+  "lr": 0.03,
+  "seed": 0,
+  "fold": "test150",
+  "epochs": 30,
+  "loss": 0.0567,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   126,
+   150
+  ],
+  "mnist_test": 96.22
+ },
+ {
+  "lr": 0.03,
+  "seed": 0,
+  "fold": "lowo_hyeonuk",
+  "epochs": 3,
+  "loss": 0.2269,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 0,
+  "fold": "lowo_hyeonuk",
+  "epochs": 10,
+  "loss": 0.1127,
+  "lowo": [
+   89,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 0,
+  "fold": "lowo_hyeonuk",
+  "epochs": 30,
+  "loss": 0.0518,
+  "lowo": [
+   88,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 0,
+  "fold": "lowo_jonggeon",
+  "epochs": 3,
+  "loss": 0.1925,
+  "lowo": [
+   83,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 0,
+  "fold": "lowo_jonggeon",
+  "epochs": 10,
+  "loss": 0.095,
+  "lowo": [
+   83,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 0,
+  "fold": "lowo_jonggeon",
+  "epochs": 30,
+  "loss": 0.045,
+  "lowo": [
+   84,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 0,
+  "fold": "lowo_jingeun",
+  "epochs": 3,
+  "loss": 0.191,
+  "lowo": [
+   78,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 0,
+  "fold": "lowo_jingeun",
+  "epochs": 10,
+  "loss": 0.0988,
+  "lowo": [
+   77,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 0,
+  "fold": "lowo_jingeun",
+  "epochs": 30,
+  "loss": 0.0465,
+  "lowo": [
+   77,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 1,
+  "fold": "test150",
+  "epochs": 3,
+  "loss": 0.2333,
+  "train300": [
+   284,
+   300
+  ],
+  "test150": [
+   127,
+   150
+  ],
+  "mnist_test": 96.2
+ },
+ {
+  "lr": 0.03,
+  "seed": 1,
+  "fold": "test150",
+  "epochs": 10,
+  "loss": 0.1238,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   126,
+   150
+  ],
+  "mnist_test": 96.18
+ },
+ {
+  "lr": 0.03,
+  "seed": 1,
+  "fold": "test150",
+  "epochs": 30,
+  "loss": 0.0567,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   126,
+   150
+  ],
+  "mnist_test": 96.21
+ },
+ {
+  "lr": 0.03,
+  "seed": 1,
+  "fold": "lowo_hyeonuk",
+  "epochs": 3,
+  "loss": 0.2271,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 1,
+  "fold": "lowo_hyeonuk",
+  "epochs": 10,
+  "loss": 0.1125,
+  "lowo": [
+   89,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 1,
+  "fold": "lowo_hyeonuk",
+  "epochs": 30,
+  "loss": 0.0519,
+  "lowo": [
+   87,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 1,
+  "fold": "lowo_jonggeon",
+  "epochs": 3,
+  "loss": 0.1924,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 1,
+  "fold": "lowo_jonggeon",
+  "epochs": 10,
+  "loss": 0.095,
+  "lowo": [
+   83,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 1,
+  "fold": "lowo_jonggeon",
+  "epochs": 30,
+  "loss": 0.045,
+  "lowo": [
+   83,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 1,
+  "fold": "lowo_jingeun",
+  "epochs": 3,
+  "loss": 0.1911,
+  "lowo": [
+   78,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 1,
+  "fold": "lowo_jingeun",
+  "epochs": 10,
+  "loss": 0.099,
+  "lowo": [
+   77,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 1,
+  "fold": "lowo_jingeun",
+  "epochs": 30,
+  "loss": 0.0466,
+  "lowo": [
+   77,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 2,
+  "fold": "test150",
+  "epochs": 3,
+  "loss": 0.2332,
+  "train300": [
+   284,
+   300
+  ],
+  "test150": [
+   127,
+   150
+  ],
+  "mnist_test": 96.32
+ },
+ {
+  "lr": 0.03,
+  "seed": 2,
+  "fold": "test150",
+  "epochs": 10,
+  "loss": 0.1239,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   126,
+   150
+  ],
+  "mnist_test": 96.15
+ },
+ {
+  "lr": 0.03,
+  "seed": 2,
+  "fold": "test150",
+  "epochs": 30,
+  "loss": 0.0568,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   126,
+   150
+  ],
+  "mnist_test": 96.15
+ },
+ {
+  "lr": 0.03,
+  "seed": 2,
+  "fold": "lowo_hyeonuk",
+  "epochs": 3,
+  "loss": 0.2268,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 2,
+  "fold": "lowo_hyeonuk",
+  "epochs": 10,
+  "loss": 0.1129,
+  "lowo": [
+   89,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 2,
+  "fold": "lowo_hyeonuk",
+  "epochs": 30,
+  "loss": 0.052,
+  "lowo": [
+   88,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 2,
+  "fold": "lowo_jonggeon",
+  "epochs": 3,
+  "loss": 0.1923,
+  "lowo": [
+   83,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 2,
+  "fold": "lowo_jonggeon",
+  "epochs": 10,
+  "loss": 0.0951,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 2,
+  "fold": "lowo_jonggeon",
+  "epochs": 30,
+  "loss": 0.0452,
+  "lowo": [
+   83,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 2,
+  "fold": "lowo_jingeun",
+  "epochs": 3,
+  "loss": 0.1908,
+  "lowo": [
+   79,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 2,
+  "fold": "lowo_jingeun",
+  "epochs": 10,
+  "loss": 0.099,
+  "lowo": [
+   77,
+   100
+  ]
+ },
+ {
+  "lr": 0.03,
+  "seed": 2,
+  "fold": "lowo_jingeun",
+  "epochs": 30,
+  "loss": 0.0467,
+  "lowo": [
+   78,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 0,
+  "fold": "test150",
+  "epochs": 3,
+  "loss": 0.1396,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   126,
+   150
+  ],
+  "mnist_test": 96.23
+ },
+ {
+  "lr": 0.1,
+  "seed": 0,
+  "fold": "test150",
+  "epochs": 10,
+  "loss": 0.0558,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   126,
+   150
+  ],
+  "mnist_test": 96.24
+ },
+ {
+  "lr": 0.1,
+  "seed": 0,
+  "fold": "test150",
+  "epochs": 30,
+  "loss": 0.0173,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   127,
+   150
+  ],
+  "mnist_test": 96.23
+ },
+ {
+  "lr": 0.1,
+  "seed": 0,
+  "fold": "lowo_hyeonuk",
+  "epochs": 3,
+  "loss": 0.1272,
+  "lowo": [
+   89,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 0,
+  "fold": "lowo_hyeonuk",
+  "epochs": 10,
+  "loss": 0.051,
+  "lowo": [
+   87,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 0,
+  "fold": "lowo_hyeonuk",
+  "epochs": 30,
+  "loss": 0.016,
+  "lowo": [
+   88,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 0,
+  "fold": "lowo_jonggeon",
+  "epochs": 3,
+  "loss": 0.1075,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 0,
+  "fold": "lowo_jonggeon",
+  "epochs": 10,
+  "loss": 0.0445,
+  "lowo": [
+   83,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 0,
+  "fold": "lowo_jonggeon",
+  "epochs": 30,
+  "loss": 0.0143,
+  "lowo": [
+   83,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 0,
+  "fold": "lowo_jingeun",
+  "epochs": 3,
+  "loss": 0.1115,
+  "lowo": [
+   77,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 0,
+  "fold": "lowo_jingeun",
+  "epochs": 10,
+  "loss": 0.046,
+  "lowo": [
+   76,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 0,
+  "fold": "lowo_jingeun",
+  "epochs": 30,
+  "loss": 0.0146,
+  "lowo": [
+   76,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 1,
+  "fold": "test150",
+  "epochs": 3,
+  "loss": 0.1391,
+  "train300": [
+   299,
+   300
+  ],
+  "test150": [
+   123,
+   150
+  ],
+  "mnist_test": 96.14
+ },
+ {
+  "lr": 0.1,
+  "seed": 1,
+  "fold": "test150",
+  "epochs": 10,
+  "loss": 0.0558,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   127,
+   150
+  ],
+  "mnist_test": 96.27
+ },
+ {
+  "lr": 0.1,
+  "seed": 1,
+  "fold": "test150",
+  "epochs": 30,
+  "loss": 0.0173,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   128,
+   150
+  ],
+  "mnist_test": 96.18
+ },
+ {
+  "lr": 0.1,
+  "seed": 1,
+  "fold": "lowo_hyeonuk",
+  "epochs": 3,
+  "loss": 0.1269,
+  "lowo": [
+   89,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 1,
+  "fold": "lowo_hyeonuk",
+  "epochs": 10,
+  "loss": 0.051,
+  "lowo": [
+   86,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 1,
+  "fold": "lowo_hyeonuk",
+  "epochs": 30,
+  "loss": 0.0159,
+  "lowo": [
+   87,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 1,
+  "fold": "lowo_jonggeon",
+  "epochs": 3,
+  "loss": 0.1072,
+  "lowo": [
+   83,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 1,
+  "fold": "lowo_jonggeon",
+  "epochs": 10,
+  "loss": 0.0446,
+  "lowo": [
+   83,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 1,
+  "fold": "lowo_jonggeon",
+  "epochs": 30,
+  "loss": 0.0143,
+  "lowo": [
+   81,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 1,
+  "fold": "lowo_jingeun",
+  "epochs": 3,
+  "loss": 0.1113,
+  "lowo": [
+   78,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 1,
+  "fold": "lowo_jingeun",
+  "epochs": 10,
+  "loss": 0.046,
+  "lowo": [
+   75,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 1,
+  "fold": "lowo_jingeun",
+  "epochs": 30,
+  "loss": 0.0147,
+  "lowo": [
+   77,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 2,
+  "fold": "test150",
+  "epochs": 3,
+  "loss": 0.1391,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   127,
+   150
+  ],
+  "mnist_test": 96.13
+ },
+ {
+  "lr": 0.1,
+  "seed": 2,
+  "fold": "test150",
+  "epochs": 10,
+  "loss": 0.0559,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   127,
+   150
+  ],
+  "mnist_test": 96.19
+ },
+ {
+  "lr": 0.1,
+  "seed": 2,
+  "fold": "test150",
+  "epochs": 30,
+  "loss": 0.0174,
+  "train300": [
+   300,
+   300
+  ],
+  "test150": [
+   127,
+   150
+  ],
+  "mnist_test": 96.28
+ },
+ {
+  "lr": 0.1,
+  "seed": 2,
+  "fold": "lowo_hyeonuk",
+  "epochs": 3,
+  "loss": 0.1265,
+  "lowo": [
+   90,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 2,
+  "fold": "lowo_hyeonuk",
+  "epochs": 10,
+  "loss": 0.0513,
+  "lowo": [
+   89,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 2,
+  "fold": "lowo_hyeonuk",
+  "epochs": 30,
+  "loss": 0.0161,
+  "lowo": [
+   87,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 2,
+  "fold": "lowo_jonggeon",
+  "epochs": 3,
+  "loss": 0.1073,
+  "lowo": [
+   82,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 2,
+  "fold": "lowo_jonggeon",
+  "epochs": 10,
+  "loss": 0.0448,
+  "lowo": [
+   84,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 2,
+  "fold": "lowo_jonggeon",
+  "epochs": 30,
+  "loss": 0.0144,
+  "lowo": [
+   81,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 2,
+  "fold": "lowo_jingeun",
+  "epochs": 3,
+  "loss": 0.1114,
+  "lowo": [
+   79,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 2,
+  "fold": "lowo_jingeun",
+  "epochs": 10,
+  "loss": 0.0461,
+  "lowo": [
+   78,
+   100
+  ]
+ },
+ {
+  "lr": 0.1,
+  "seed": 2,
+  "fold": "lowo_jingeun",
+  "epochs": 30,
+  "loss": 0.0147,
+  "lowo": [
+   76,
+   100
+  ]
+ }
+]
