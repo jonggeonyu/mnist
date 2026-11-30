@@ -1,12 +1,6 @@
 # NumPy 2층 신경망은 우리 손글씨를 읽을 수 있을까?
 
-## 한 줄 요약
-
-NumPy로 만든 2층 신경망은 MNIST test에서 97.05%를 맞혔어요. 같은 모델이 팀원 셋이 종이 다섯 종류에 쓴 숫자 test 150개는 전처리 없이 **12개**만 맞혔어요. 전처리, 위치 이동 학습, 팀원 손글씨 fine-tune을 거쳐 **126개**까지 올렸지만, 미리 정한 기준 135개(90%)에는 못 미쳤어요.
-
-과제 안내와 환경 설정은 템플릿 저장소를 보세요: <https://github.com/krafton-jungle/mnist-lab-v2>
-
-## 우리가 만든 것
+## 구현과 baseline
 
 <img src="experiments/figures/diagram-net.svg" alt="TwoLayerNet forward와 backward: 입력 x (B,784) → Affine 1 → ReLU → Affine 2 → SoftmaxWithLoss, 그다음 dlogits → Affine 2 backward → ReLU backward → Affine 1 backward → SGD update" width="720">
 
@@ -32,17 +26,13 @@ MNIST baseline (hidden 128, SGD lr 0.1, 10 epochs, batch 128, seed 0, 파라미�
 | MNIST test 정확도 | 97.05% |
 | 학습 시간 | 약 4분 (CPU) |
 
-## 질문과 미리 정한 기준
+## Questions & Criteria
 
 **질문:** 97% 모델을 "손글씨 숫자 분류기"로 실제로 쓸 수 있을까?
 
 **기준 (모델을 돌리기 전에 정함):** 팀원 손글씨 test 150개 중 **135개 이상(90%)**을 (다) 전처리 후 맞히면 "쓸 수 있다"로 판정해요.
 
 데이터: 현욱(hyeonuk), 종건(jonggeon), 진근(jingeun)이 종이 다섯 종류(줄 노트, 노란 노트, A4, 아이패드, 구긴 종이)에 0–9를 한 사람당 세 줄씩 썼어요. 5장 × 9줄 × 10개 = **450개**.
-
-- **test 150개:** (종이, 사람) 쌍마다 그 사람의 세 줄 중 한 줄을 seed `20261130`으로 골랐어요. 다시 뽑지 않았어요.
-- **train 300개:** 나머지 줄. 설정 선택(두껍게 하기 여부, 신뢰도 문턱)은 모두 train 300개로만 했어요.
-- **분할:** `experiments/segment.py`가 사진에서 숫자 박스를 찾아요. a4와 구긴 종이는 연필이 연하거나 획이 끊긴 줄이 있어서, 모델을 돌리기 전에 박스를 손으로 고쳤어요 (`experiments/data/overrides.json`). 박스를 그린 사진: `experiments/figures/boxes-*.png`. 제외한 숫자는 없어요.
 
 <img src="experiments/figures/diagram-flow.svg" alt="실험 흐름: 사진 5장 → segment (9행 × 10개 박스) → 450개 crop → (가) 크기만 → (나) 반전 → (다) MNIST 틀 → 모델 → 정답 수 / 150" width="720">
 

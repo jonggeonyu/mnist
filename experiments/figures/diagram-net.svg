@@ -1037,11 +1037,11 @@ opened. The complete license is preserved in
 
         <!-- Swimlanes -->
         <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-0" x="40" y="52" width="656" height="104" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="74" class="t-muted" font-size="10" font-weight="600">01 / Forward</text>
+        <text x="54" y="74" class="t-muted" font-size="10" font-weight="600">Forward</text>
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-1" x="40" y="176" width="656" height="104" rx="10" class="c-lane" stroke-width="1"/>
         <rect data-graph-role="structural-frame" data-composition-frame-kind="exception-lane" data-composition-frame-id="lane-1-exception" x="46" y="182" width="644" height="92" rx="8" class="c-security-group" stroke-width="1"/>
-        <text x="54" y="198" class="t-security" font-size="10" font-weight="600">EX / Backward</text>
+        <text x="54" y="198" class="t-security" font-size="10" font-weight="600">Backward</text>
 
         <!-- Phase headers -->
 
