@@ -1,0 +1,322 @@
+{
+  "settings": {
+    "criterion_correct": 135,
+    "finetune": {
+      "from": "shifted",
+      "team_train_digits": 300,
+      "team_repeat": 20,
+      "mnist_samples": 6000,
+      "lr": 0.01,
+      "epochs": 3,
+      "batch_size": 128,
+      "seed": 0
+    },
+    "confidence_percentile": 5,
+    "prep_key": "mnist0"
+  },
+  "ladder_test150": [
+    {
+      "step": "baseline+(가)",
+      "correct": 12,
+      "total": 150
+    },
+    {
+      "step": "baseline+(다)",
+      "correct": 112,
+      "total": 150,
+      "newly_correct": 103,
+      "newly_wrong": 3
+    },
+    {
+      "step": "shifted+(다)",
+      "correct": 114,
+      "total": 150,
+      "newly_correct": 13,
+      "newly_wrong": 11
+    },
+    {
+      "step": "finetuned+(다)",
+      "correct": 126,
+      "total": 150,
+      "newly_correct": 14,
+      "newly_wrong": 2
+    }
+  ],
+  "mnist_test_acc": {
+    "baseline": 97.05,
+    "shifted": 96.85,
+    "finetuned": 96.43
+  },
+  "shift_acc": {
+    "baseline": {
+      "0": 97.05,
+      "2": 77.2,
+      "4": 29.77,
+      "6": 8.77
+    },
+    "shifted": {
+      "0": 96.85,
+      "2": 95.66,
+      "4": 89.58,
+      "6": 59.59
+    },
+    "finetuned": {
+      "0": 96.43,
+      "2": 95.06,
+      "4": 88.87,
+      "6": 57.89
+    }
+  },
+  "leave_one_paper_out": {
+    "folds": {
+      "lined": {
+        "finetuned": [
+          72,
+          90
+        ],
+        "shifted_before": [
+          66,
+          90
+        ],
+        "team_repeat": 17
+      },
+      "yellow": {
+        "finetuned": [
+          83,
+          90
+        ],
+        "shifted_before": [
+          69,
+          90
+        ],
+        "team_repeat": 17
+      },
+      "a4": {
+        "finetuned": [
+          78,
+          90
+        ],
+        "shifted_before": [
+          70,
+          90
+        ],
+        "team_repeat": 17
+      },
+      "ipad": {
+        "finetuned": [
+          80,
+          90
+        ],
+        "shifted_before": [
+          74,
+          90
+        ],
+        "team_repeat": 17
+      },
+      "crumpled": {
+        "finetuned": [
+          62,
+          90
+        ],
+        "shifted_before": [
+          59,
+          90
+        ],
+        "team_repeat": 17
+      }
+    },
+    "sum": [
+      375,
+      450
+    ]
+  },
+  "leave_one_writer_out": {
+    "folds": {
+      "hyeonuk": {
+        "finetuned": [
+          136,
+          150
+        ],
+        "shifted_before": [
+          122,
+          150
+        ],
+        "team_repeat": 20
+      },
+      "jonggeon": {
+        "finetuned": [
+          122,
+          150
+        ],
+        "shifted_before": [
+          111,
+          150
+        ],
+        "team_repeat": 20
+      },
+      "jingeun": {
+        "finetuned": [
+          119,
+          150
+        ],
+        "shifted_before": [
+          105,
+          150
+        ],
+        "team_repeat": 20
+      }
+    },
+    "sum": [
+      377,
+      450
+    ]
+  },
+  "confidence_filter": {
+    "baseline": {
+      "tau": 0.2753,
+      "test_kept": [
+        148,
+        150
+      ],
+      "test_kept_correct": [
+        112,
+        148
+      ],
+      "test_all_correct": [
+        112,
+        150
+      ],
+      "nondigit_rejected": {
+        "white-synthetic": [
+          1,
+          1
+        ],
+        "blank-crumpled": [
+          0,
+          1
+        ],
+        "doraemon": [
+          0,
+          1
+        ],
+        "scribble": [
+          0,
+          3
+        ],
+        "letter": [
+          18,
+          41
+        ],
+        "paper-patch": [
+          54,
+          200
+        ],
+        "qd-circle": [
+          1,
+          30
+        ],
+        "qd-line": [
+          1,
+          30
+        ],
+        "qd-zigzag": [
+          0,
+          30
+        ],
+        "qd-star": [
+          0,
+          30
+        ],
+        "qd-smiley face": [
+          1,
+          30
+        ],
+        "qd-house": [
+          0,
+          30
+        ],
+        "qd-cat": [
+          1,
+          30
+        ],
+        "omniglot-korean": [
+          0,
+          30
+        ]
+      }
+    },
+    "finetuned": {
+      "tau": 0.2713,
+      "test_kept": [
+        143,
+        150
+      ],
+      "test_kept_correct": [
+        125,
+        143
+      ],
+      "test_all_correct": [
+        126,
+        150
+      ],
+      "nondigit_rejected": {
+        "white-synthetic": [
+          1,
+          1
+        ],
+        "blank-crumpled": [
+          0,
+          1
+        ],
+        "doraemon": [
+          0,
+          1
+        ],
+        "scribble": [
+          0,
+          3
+        ],
+        "letter": [
+          14,
+          41
+        ],
+        "paper-patch": [
+          72,
+          200
+        ],
+        "qd-circle": [
+          0,
+          30
+        ],
+        "qd-line": [
+          0,
+          30
+        ],
+        "qd-zigzag": [
+          0,
+          30
+        ],
+        "qd-star": [
+          0,
+          30
+        ],
+        "qd-smiley face": [
+          1,
+          30
+        ],
+        "qd-house": [
+          1,
+          30
+        ],
+        "qd-cat": [
+          0,
+          30
+        ],
+        "omniglot-korean": [
+          1,
+          30
+        ]
+      }
+    }
+  }
+}
