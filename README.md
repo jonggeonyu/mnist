@@ -1,99 +1,222 @@
-# 과제 - 신경망을 이용한 손글씨 숫자 인식 
+# NumPy 2층 신경망은 우리 손글씨를 읽을 수 있을까?
 
-딥러닝 프레임워크 없이 NumPy로 2층 신경망의 핵심 계산을 직접 구현하는 교육용 과제입니다.
+## 한 줄 요약
 
-목표는 MNIST 정확도 경쟁이 아닙니다. 다음 흐름을 코드, 수식, 배열 shape으로 설명하고 핵심 forward/backward 계산을 직접 작성하는 것이 목표입니다.
+NumPy로 만든 2층 신경망은 MNIST test에서 97.05%를 맞혔어요. 같은 모델이 팀원 셋이 종이 다섯 종류에 쓴 숫자 test 150개는 전처리 없이 **12개**만 맞혔어요. 전처리, 위치 이동 학습, 팀원 손글씨 fine-tune을 거쳐 **126개**까지 올렸지만, 미리 정한 기준 135개(90%)에는 못 미쳤어요.
 
-```text
-입력 -> Affine -> ReLU -> Affine -> logits -> Softmax + Cross Entropy
-     <-   dx   <-  dx  <-   dx   <- gradient
+과제 안내와 환경 설정은 템플릿 저장소를 보세요: <https://github.com/krafton-jungle/mnist-lab-v2>
 
-Forward -> Loss -> Backward -> Update
-```
+## 우리가 만든 것
 
-세부 과제 안내는 함께 배포된 과제 문서 「과제 - 신경망을 이용한 손글씨 숫자 인식」을 먼저 읽으세요.
+<img src="experiments/figures/diagram-net.svg" alt="TwoLayerNet forward와 backward: 입력 x (B,784) → Affine 1 → ReLU → Affine 2 → SoftmaxWithLoss, 그다음 dlogits → Affine 2 backward → ReLU backward → Affine 1 backward → SGD update" width="720">
 
-## 빠른 시작
+직접 구현한 함수 8개 (과제 문서 6.1):
+
+| Day | 구현 대상 | 파일 | 핵심 개념 |
+| ---: | --- | --- | --- |
+| 1 | `Affine.forward` | `src/layers.py` | 행렬 곱과 bias broadcasting |
+| 1 | `ReLU.forward` | `src/activations.py` | 비선형성, backward용 mask 저장 |
+| 1 | `SoftmaxWithLoss.forward` | `src/losses.py` | logits, 안정적 softmax, 평균 CE loss |
+| 2 | `SoftmaxWithLoss.backward` | `src/losses.py` | (probability − one-hot) / batch_size |
+| 2 | `ReLU.backward` | `src/activations.py` | mask를 이용한 gradient 차단 |
+| 2 | `Affine.backward` | `src/layers.py` | dW, db, dx와 chain rule |
+| 3 | `SGD.update` | `src/optimizers.py` | gradient 반대 방향의 제자리 갱신 |
+| 3 | `train()`의 네 단계 연결 | `src/training.py` | Forward, Loss, Backward, Update |
+
+MNIST baseline (hidden 128, SGD lr 0.1, 10 epochs, batch 128, seed 0, 파라미터 101,770개):
+
+| 항목 | 값 |
+| --- | --- |
+| 첫 epoch loss | 0.4561 |
+| 마지막 epoch loss | 0.0903 |
+| MNIST test 정확도 | 97.05% |
+| 학습 시간 | 약 4분 (CPU) |
+
+## 질문과 미리 정한 기준
+
+**질문:** 97% 모델을 "손글씨 숫자 분류기"로 실제로 쓸 수 있을까?
+
+**기준 (모델을 돌리기 전에 정함):** 팀원 손글씨 test 150개 중 **135개 이상(90%)**을 (다) 전처리 후 맞히면 "쓸 수 있다"로 판정해요.
+
+데이터: 현욱(hyeonuk), 종건(jonggeon), 진근(jingeun)이 종이 다섯 종류(줄 노트, 노란 노트, A4, 아이패드, 구긴 종이)에 0–9를 한 사람당 세 줄씩 썼어요. 5장 × 9줄 × 10개 = **450개**.
+
+- **test 150개:** (종이, 사람) 쌍마다 그 사람의 세 줄 중 한 줄을 seed `20261130`으로 골랐어요. 다시 뽑지 않았어요.
+- **train 300개:** 나머지 줄. 설정 선택(두껍게 하기 여부, 신뢰도 문턱)은 모두 train 300개로만 했어요.
+- **분할:** `experiments/segment.py`가 사진에서 숫자 박스를 찾아요. a4와 구긴 종이는 연필이 연하거나 획이 끊긴 줄이 있어서, 모델을 돌리기 전에 박스를 손으로 고쳤어요 (`experiments/data/overrides.json`). 박스를 그린 사진: `experiments/figures/boxes-*.png`. 제외한 숫자는 없어요.
+
+<img src="experiments/figures/diagram-flow.svg" alt="실험 흐름: 사진 5장 → segment (9행 × 10개 박스) → 450개 crop → (가) 크기만 → (나) 반전 → (다) MNIST 틀 → 모델 → 정답 수 / 150" width="720">
+
+전처리 세 단계:
+
+- **(가) 크기만:** 사진 조각을 28×28로 줄여요. 종이는 밝고 잉크는 어두운 그대로예요.
+- **(나) 반전:** 잉크를 밝게, 종이를 0으로 바꾸고 28×28로 줄여요. MNIST는 검은 배경에 흰 글씨예요.
+- **(다) MNIST 틀:** (나)에 MNIST가 만들어진 방식을 더해요. 글씨 부분만 잘라 긴 변을 20px로 맞추고, 질량 중심을 28×28의 가운데(14, 14)로 옮겨요.
+
+## 실험 1: 숫자가 아닌 것
+
+숫자가 아닌 입력 247개(흰 합성 이미지 1, 구긴 빈 종이 1, 도라에몽 1, 낙서 3, 영어 글자 41, 빈 종이 조각 200)를 넣었어요.
+
+<img src="experiments/figures/nondigits.png" alt="숫자가 아닌 입력에 대한 예측: (가)에서는 도라에몽, 구긴 빈 종이, 흰 이미지 모두 8을 0.97 이상으로 예측" width="560">
+<!-- 진근 작성: 도라에몽 이미지 저작권 표기 -->
+
+| 입력 | 개수 | (가) 예측 | (가) 평균 최대 확률 | (가) 0.9 이상 비율 | (다) 0.9 이상 비율 |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 흰 합성 이미지 | 1 | 8 | 0.998 | 100% | 0% |
+| 구긴 빈 종이 | 1 | 8 | 0.989 | 100% | 0% |
+| 도라에몽 | 1 | 8 | 0.973 | 100% | 0% |
+| 빈 종이 조각 | 200 | 전부 8 | 0.977 | 99% | 2% |
+| 영어 글자 | 41 | 전부 8 | 0.889 | 56% | 2% |
+| 낙서 | 3 | 2, 5, 8 | 0.549 | 0% | 0% |
+
+- 이 모델에는 "숫자가 아님"이라는 답이 없어요. softmax는 10개 중 하나에 확률을 나눠 줄 뿐이에요.
+- (가)의 밝은 입력은 거의 모두 **8**로, 높은 확률로 나왔어요.
+- (다)로 바꾸면 확률은 내려가지만 여전히 0–9 중 하나를 답해요.
+
+## 실험 2: 위치
+
+MNIST test 10,000개를 오른쪽으로 밀었어요.
+
+| 이동 | 0px | 2px | 4px | 6px |
+| --- | ---: | ---: | ---: | ---: |
+| baseline 정확도 | 97.05% | 77.20% | 29.77% | 8.77% |
+
+<img src="experiments/figures/shift.png" alt="같은 MNIST 숫자 8개를 0px과 4px 이동: 4px에서 7개가 틀림" width="720">
+
+- 784개 픽셀을 한 줄로 펴서 넣는 모델이라 "4px 옆의 같은 획"을 다른 입력으로 봐요.
+- 이 한계는 픽셀을 펴서 넣는 신경망의 이야기예요. CNN은 처음부터 위치 이동에 강하게 설계돼요.
+
+## 실험 3: 팀원 손글씨
+
+<img src="experiments/figures/team_prep_steps.png" alt="종이별 숫자 하나가 (가)(나)(다)를 거치며 바뀌는 모습과 예측" width="480">
+
+| 전처리 | test 150 | 전체 450 | 평균 loss |
+| --- | ---: | ---: | ---: |
+| (가) 크기만 | 12 | 38 | 12.19 |
+| (나) 반전 | 77 | 237 | 1.49 |
+| (다) MNIST 틀 | 112 | 335 | 0.82 |
+
+평균 loss를 `ln(10) = 2.303`(아무것도 모를 때 10개에 고르게 찍는 값)과 비교하면, (가)는 무작위보다 훨씬 나쁘게, 자신 있게 틀렸어요.
+
+(다) 전체 450개, 종이별·사람별:
+
+| 줄 노트 | 노란 노트 | A4 | 아이패드 | 구긴 종이 |
+| ---: | ---: | ---: | ---: | ---: |
+| 63/90 | 75/90 | 71/90 | 68/90 | 58/90 |
+
+| 현욱 | 종건 | 진근 |
+| ---: | ---: | ---: |
+| 121/150 | 116/150 | 98/150 |
+
+train 300개에서 본 오답 (test는 보지 않음): (다)로 223/300. 많이 틀린 숫자는 0, 2, 5 (각 19/30)와 3 (20/30). 자주 나온 혼동은 5→8, 3→5 (각 5번), 7→9, 2→4, 6→1, 9→7 (각 4번).
+
+획을 1px 두껍게 하는 옵션은 train 300개에서 223 대 216으로 더 나빠서 쓰지 않았어요.
+
+## 개선
+
+<img src="experiments/figures/ladder.png" alt="test 150개 단계별 정답 수: baseline+(가) 12, baseline+(다) 112, shifted+(다) 114, finetuned+(다) 126, 기준선 135" width="640">
+
+| 단계 | test 정답 | 새로 맞힘 | 새로 틀림 |
+| --- | ---: | ---: | ---: |
+| baseline + (가) | 12/150 | | |
+| baseline + (다) | 112/150 | 103 | 3 |
+| shifted + (다) | 114/150 | 13 | 11 |
+| finetuned + (다) | **126/150** | 14 | 2 |
+
+- **shifted:** 같은 구조, 같은 학습량(60만 샘플)인데 절반은 상하좌우 최대 4px 무작위 이동한 MNIST로 학습했어요. MNIST 4px 이동 정확도가 29.77%에서 89.58%로 올랐지만, 팀원 test는 2개만 늘었어요 (13개 맞히고 11개 놓침).
+- **finetuned:** shifted 모델에서 시작해 팀원 train 300개(20번 반복 = 6,000) + MNIST 6,000개로 SGD lr 0.01, 3 epoch 더 학습했어요. 이 설정은 test 결과를 보기 전에 정했고 바꾸지 않았어요. fine-tune 뒤 MNIST test는 96.43%로 유지됐어요.
+
+### 처음 보는 종이, 처음 보는 사람
+
+test 150개는 fine-tune에 쓴 사람과 종이를 공유해요. 그래서 한 그룹을 통째로 빼고 fine-tune한 뒤 그 그룹 전체로 평가했어요.
+
+| 뺀 종이 | 줄 노트 | 노란 노트 | A4 | 아이패드 | 구긴 종이 | 합계 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| fine-tune 전 (shifted) | 66/90 | 69/90 | 70/90 | 74/90 | 59/90 | 338/450 |
+| fine-tune 후 | 72/90 | 83/90 | 78/90 | 80/90 | 62/90 | 375/450 |
+
+| 뺀 사람 | 현욱 | 종건 | 진근 | 합계 |
+| --- | ---: | ---: | ---: | ---: |
+| fine-tune 전 (shifted) | 122/150 | 111/150 | 105/150 | 338/450 |
+| fine-tune 후 | 136/150 | 122/150 | 119/150 | 377/450 |
+
+### 신뢰도 필터
+
+최대 확률이 문턱 τ보다 낮으면 "모르겠음"으로 거르는 방법이에요. τ는 train 300개 최대 확률의 하위 5%로 정했어요.
+
+<img src="experiments/figures/confidence.png" alt="팀원 숫자와 숫자 아닌 입력의 최대 확률 분포, τ 위치" width="720">
+
+| 모델 | τ | test 남김 | 남긴 것 중 정답 | 흰 이미지 거름 | 글자 거름 | 종이 조각 거름 | 도라에몽·구긴 종이·낙서 거름 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| baseline + (다) | 0.275 | 148/150 | 112/148 | 1/1 | 18/41 | 54/200 | 0/5 |
+| finetuned + (다) | 0.271 | 143/150 | 125/143 | 1/1 | 14/41 | 72/200 | 0/5 |
+
+숫자 아닌 입력의 확률 분포가 팀원 숫자와 많이 겹쳐요. 팀원 숫자를 95% 남기는 문턱으로는 숫자 아닌 입력을 대부분 거르지 못해요.
+
+## 결론: 성과와 한계
+
+<!-- 진근 작성 -->
+
+- 기준: test 135/150 이상. 결과: 최고 126/150 (84%). 기준 미달.
+- 전처리만으로 12 → 112. 위치 이동 학습 +2, fine-tune +12.
+- 숫자 아닌 입력: (가)에서 거의 모두 8, 최대 확률 0.97 이상. (다)로 바꿔도 0–9 중 하나를 답함.
+- 처음 보는 종이 375/450 (83%), 처음 보는 사람 377/450 (84%).
+- 한계:
+  - 분할은 행·열을 따라 박스를 잇는 방식뿐이에요. 일반적인 글자 검출이 아니고, 박스 일부는 손으로 고쳤어요.
+  - 쓴 사람이 3명뿐이라 "처음 보는 사람"은 한 사람을 뺀 실험을 세 번 한 것이에요.
+  - test 150개는 84% 근처에서 95% 구간이 약 ±6%p예요. 126과 135의 차이는 이 폭 안팎이에요.
+  - 실험 2의 위치 한계는 픽셀을 펴서 넣는 신경망에 해당해요. CNN은 위치 이동에 강하게 설계돼요.
+
+## 실행 방법과 왜 바꿨나
+
+모든 명령은 저장소 루트에서 실행해요.
 
 ```bash
-conda create -n mnist-nn python=3.12 -y
-conda activate mnist-nn
-pip install -r requirements.txt
 python download_mnist.py
-
-pytest tests/ -v
-python tools/selfcheck.py --day 1
+python -m experiments.build_dataset   # 사진(experiments/photos/)이 있어야 해요. npz가 커밋돼 있어서 건너뛰어도 돼요
+python -m experiments.measure         # results/measure.json, 그림 3개
+python -m experiments.improve         # results/improve.json, 그림 2개
 ```
 
-처음 전체 테스트가 실패하는 것은 정상입니다. 현재 Day의 TODO를 직접 구현하고 해당 테스트부터 통과시키세요.
+- 첫 실행은 baseline 학습 약 4분, shifted 학습 약 4분이 더 걸려요 (CPU 기준). 학습한 가중치는 `experiments/.cache/`에 저장되고 커밋하지 않아요. 다음 실행부터는 바로 끝나요.
+- 고정한 seed: test 분할 `20261130`, 종이 조각 `0`, 모델 초기화·학습·이동·MNIST 부분집합 `0`.
+- 그림 제목은 NanumGothic 글꼴을 써요. 글꼴이 없으면 한글이 네모로 보일 수 있어요.
 
-모든 명령은 프로젝트 루트(`README.md`가 있는 폴더)에서 실행합니다.
+### (나) 반전과 (다) MNIST 틀
 
-### Mac
+<!-- 진근 작성 -->
 
-1. [Miniconda](https://docs.conda.io/en/latest/miniconda.html)를 설치합니다. Apple Silicon은 `arm64`, Intel Mac은 `x86_64` 설치 파일을 선택합니다.
-2. 터미널을 새로 열고 위 "빠른 시작" 명령을 순서대로 실행합니다.
+- test: (가) 12/150 → (나) 77/150 → (다) 112/150.
+- 평균 loss: 12.19 → 1.49 → 0.82 (ln 10 = 2.303).
 
-### Windows
+### 위치 이동 학습 (shifted)
 
-1. [Miniconda](https://docs.conda.io/en/latest/miniconda.html) Windows 설치 파일을 설치합니다.
-2. 시작 메뉴에서 **Anaconda Prompt (miniconda3)** 를 열고 프로젝트 폴더로 이동합니다.
-   ```bat
-   cd C:\path\to\mnist-lab
-   ```
-3. 위 "빠른 시작" 명령을 순서대로 실행합니다. PowerShell에서 `conda activate`가 동작하지 않으면 `conda init powershell` 실행 후 터미널을 다시 엽니다.
+<!-- 진근 작성 -->
 
-### Colab
+- MNIST 4px 이동: 29.77% → 89.58%. 6px: 8.77% → 59.59%.
+- 팀원 test: 112 → 114 (새로 맞힘 13, 새로 틀림 11).
+- MNIST test: 97.05% → 96.85%.
 
-`mnist_lab.ipynb`를 Colab에서 열고 맨 위 환경설정 셀을 실행하면 저장소 URL과 GitHub token을 묻습니다. 저장소 URL은 `https://github.com/USERNAME/mnist-lab`처럼 입력하고, 공개 저장소라면 token 입력란에서 Enter를 누릅니다.
+### 팀원 손글씨 fine-tune
 
-### 데이터
+<!-- 진근 작성 -->
 
-`python download_mnist.py`가 MNIST를 `data/mnist.npz`에 저장합니다. 노트북이나 `load_mnist()`를 처음 실행할 때도 파일이 없으면 자동으로 내려받습니다. `data/mnist.npz`는 `.gitignore`에 포함되어 있으므로 commit하지 않습니다.
+- 팀원 test: 114 → 126 (새로 맞힘 14, 새로 틀림 2).
+- MNIST test: 96.85% → 96.43%.
+- 한 종이 빼기 338 → 375/450, 한 사람 빼기 338 → 377/450.
 
-## 직접 구현하는 범위
+### 신뢰도 필터
 
-| Day | 파일 | 구현 대상 |
-| ---: | --- | --- |
-| 1 | `src/layers.py` | `Affine.forward` |
-| 1 | `src/activations.py` | `ReLU.forward` |
-| 1 | `src/losses.py` | `SoftmaxWithLoss.forward` |
-| 2 | `src/losses.py` | `SoftmaxWithLoss.backward` |
-| 2 | `src/activations.py` | `ReLU.backward` |
-| 2 | `src/layers.py` | `Affine.backward` |
-| 3 | `src/optimizers.py` | `SGD.update` |
-| 3 | `src/training.py` | `train()`의 Forward, Loss, Backward, Update 연결 |
+<!-- 진근 작성 -->
 
-`TwoLayerNet`, 데이터 처리, 미니배치, Adam, BatchNorm, Dropout, gradient check, 평가와 그래프 코드는 제공됩니다. 제공 코드를 다시 작성할 필요는 없지만 핵심 함수가 어디서 호출되는지는 읽어야 합니다.
+- finetuned τ = 0.271: test 143/150 남김, 그중 125개 정답.
+- 거른 숫자 아닌 입력: 흰 이미지 1/1, 글자 14/41, 종이 조각 72/200, 도라에몽·구긴 종이·낙서 0/5.
 
-## 3일 진행
+### 탐색
 
-| Day | 주제 | 주요 검증 |
-| ---: | --- | --- |
-| 1 | Forward, logits, loss | 작은 배열 값, shape, 초기 loss |
-| 2 | Backward와 chain rule | backward 실제 값, gradient check |
-| 3 | SGD와 end-to-end 학습 | Synthetic Smoke, 전체 테스트, MNIST baseline 1회 |
+공식 숫자는 위 명령의 기본 설정으로 낸 값이에요. 팀원이 설정을 바꿔 본 결과는 이 아래에 따로 적어 주세요. 위 표의 숫자를 바꾸지 않아요.
 
-- 정확도 임계값과 learning-rate·optimizer·hidden-size 비교는 필수가 아닙니다.
-- 테스트를 빨리 통과했다면 추가 실험보다 수식, shape, 중간값, gradient 흐름을 먼저 설명하세요.
-- 실제 MNIST에서는 고정 baseline을 한 번 실행해 loss 감소와 관찰 정확도만 기록합니다.
+## 참고와 AI 사용
 
-## AI 활용
-
-AI는 수식과 shape 설명, NumPy API 확인, 자신이 작성한 코드의 오류 메시지 해석에 사용할 수 있습니다. TODO 함수 전체 구현이나 테스트 정답 코드를 생성해 붙여 넣는 용도로 사용하지 않습니다. 받은 설명은 작은 배열, 단위 테스트, gradient check 중 하나로 직접 검증하고 `LEARNING_LOG.md`와 `REPORT.md`에 기록합니다.
-
-## 완료 기준
-
-```bash
-python tools/selfcheck.py --all
-```
-
-다음을 모두 완료하면 과제를 마친 것입니다.
-
-- 전체 테스트와 gradient check 통과
-- Synthetic Smoke에서 loss 감소와 parameter 변화 확인
-- MNIST baseline 1회 실행과 loss 변화 기록
-- `REPORT.md`와 AI·참고 기록 작성
-- 핵심 계산을 코드 없이 수식과 shape으로 설명
-
-높은 정확도나 여러 설정 실험은 완료 기준이 아닙니다.
+- 『밑바닥부터 시작하는 딥러닝』 1–6장.
+- 과제 템플릿: <https://github.com/krafton-jungle/mnist-lab-v2>
+- 실험 설계(질문, 기준, test 분할 방식, 개선 단계)는 진근이 정했어요. 실험 코드(`experiments/`)와 사진 분할 코드는 AI 코딩 에이전트로 생성했어요. 분할 결과는 박스 사진(`experiments/figures/boxes-*.png`)과 450개 그리드(`team_digits_grid.png`)를 사람이 보고 확인했고, seed를 고정해 같은 결과가 다시 나오는지 확인했어요. 자세한 기록은 `REPORT.md` 6절에 있어요.
